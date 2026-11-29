@@ -1804,16 +1804,16 @@
 
           <!-- 單行封面主標題 -->
           <h1 class="single-line-cover font-black text-editorial-ink tracking-tight mb-5">
-            喜歡偶像時，你在意什麼？
+            你屬於哪種追星人格？
           </h1>
 
           <p class="text-sm sm:text-base text-editorial-muted leading-relaxed mb-8 max-w-xl">
-            在心裡想著一位最讓你心動的偶像。透過 15 個真實的追星日常抉擇，剖析在顏值、舞台、性格、綜藝、陪伴與成長軌跡之間，究竟哪一種特質才是令你無法抗拒的核心引力。
+            在心裡想著一位最讓你心動的偶像。透過 10 個真實的追星日常抉擇，剖析在顏值、舞台、性格、綜藝、陪伴與成長軌跡之間，究竟哪一種特質才是令你無法抗拒的核心引力。
           </p>
 
           <div class="grid grid-cols-3 gap-3 sm:gap-4 py-5 border-y border-editorial-border mb-8 text-center">
             <div>
-              <p class="font-serif text-lg sm:text-xl font-bold text-editorial-ink">15 題</p>
+              <p class="font-serif text-lg sm:text-xl font-bold text-editorial-ink">10 題</p>
               <p class="text-[11px] sm:text-xs text-editorial-muted mt-0.5">情境直覺抉擇</p>
             </div>
             <div class="border-x border-editorial-border">
@@ -1840,7 +1840,7 @@
       </section>
 
       <!-- =====================================================
-             VIEW 2：15 題情境作答區
+             VIEW 2：10 題情境作答區
              ===================================================== -->
       <section id="view-quiz" class="hidden space-y-5">
         <!-- 進度條卡片 -->
@@ -2047,28 +2047,77 @@
           </div>
         </div>
 
-        <!-- 隱藏驚喜入口卡片 -->
+        <!-- 偽裝成一般測驗後續按鈕（方案一：系統劫持） -->
         <div
           class="mag-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden border-editorial-gold/50 bg-gradient-to-br from-white via-[#FCFBF8] to-[#F6EAE4]/60">
           <div
             class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-editorial-goldLight text-editorial-ink text-[11px] font-medium tracking-widest uppercase mb-3 border border-editorial-gold/35">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-editorial-terracotta"></i>
-            <span>SPECIAL BONUS · 測驗隱藏彩蛋</span>
+            <i data-lucide="list-checks" class="w-3.5 h-3.5 text-editorial-terracotta"></i>
+            <span>BONUS RESULT · 本命推薦清單</span>
           </div>
           <h3 class="font-serif font-bold text-lg sm:text-xl text-editorial-ink mb-2">
-            解析完成！還有一份專屬你的神秘檔案尚未開啟
+            根據你的「絕美舞台派」基因，系統已為你篩選推薦名單
           </h3>
           <p class="text-xs sm:text-sm text-editorial-muted max-w-md mx-auto leading-relaxed mb-5">
-            測驗結果已分析完畢，系統偵測到一份與你相關的特別紀錄，點擊下方按鈕解鎖接下來的隱藏驚喜。
+            我們依據你的測驗結果，從資料庫中比對出最符合你審美基因的本命偶像推薦清單，點擊即可查看完整分析。
           </p>
-          <button type="button" id="enter-surprise-btn" onclick="enterProject1222()"
+          <button type="button" id="enter-surprise-btn" onclick="triggerSchemeOne()"
             class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl btn-editorial text-sm sm:text-base font-medium cursor-pointer shadow-md">
-            <i data-lucide="lock-open" class="w-4 h-4 text-editorial-gold"></i>
-            <span>開啟專屬隱藏檔案</span>
+            <i data-lucide="search" class="w-4 h-4 text-editorial-gold"></i>
+            <span>查看「絕美舞台派」推薦本命清單</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
         </div>
       </section>
+
+    <!-- =========================================================
+         方案一：系統劫持 Overlay（隱藏，triggerSchemeOne 控制）
+         ========================================================= -->
+    <div id="scheme-one-overlay" style="display:none; position:fixed; inset:0; z-index:9999; background:#0d0d0d; font-family:'Courier New',monospace; overflow:hidden;">
+      <!-- 網格背景 -->
+      <div id="scheme-grid-bg" style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,80,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,80,0.04) 1px,transparent 1px);background-size:28px 28px;"></div>
+
+      <!-- STEP A: 假進度條畫面 -->
+      <div id="scheme-loading-screen" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;">
+        <div style="color:#c49a6c;font-size:11px;letter-spacing:0.25em;margin-bottom:1.5rem;text-transform:uppercase;">IDOL ARCHETYPE SYSTEM · 本命比對模組</div>
+        <div style="color:#f5f0e8;font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">正在比對「絕美舞台派」匹配偶像資料庫...</div>
+        <div style="color:#888;font-size:0.8rem;margin-bottom:2rem;">請稍候，系統正在從 184,392 筆資料中為你篩選</div>
+
+        <!-- 進度條 -->
+        <div style="width:min(420px,90%);background:#1a1a1a;border:1px solid #333;border-radius:4px;height:10px;overflow:hidden;position:relative;margin-bottom:0.75rem;">
+          <div id="scheme-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#c49a6c,#b86b4b);border-radius:4px;transition:width 0.08s linear;"></div>
+        </div>
+        <div id="scheme-progress-text" style="color:#c49a6c;font-size:0.85rem;font-weight:700;margin-bottom:1.5rem;">0%</div>
+
+        <!-- 假狀態訊息 -->
+        <div id="scheme-status-msg" style="color:#555;font-size:0.75rem;letter-spacing:0.05em;">初始化比對引擎...</div>
+      </div>
+
+      <!-- STEP B: 錯誤閃爍畫面 -->
+      <div id="scheme-error-screen" style="position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;border:3px solid #ff2222;box-shadow:0 0 60px rgba(255,34,34,0.3) inset;">
+        <div style="color:#ff2222;font-size:0.75rem;letter-spacing:0.3em;margin-bottom:1rem;">⚠ SYSTEM ALERT</div>
+        <div style="color:#ff4444;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem;">ERR_1222</div>
+        <div style="color:#ffcccc;font-size:0.9rem;line-height:1.6;">偵測到最高權限覆寫請求<br>正常測驗模組即將被終止...</div>
+      </div>
+
+      <!-- STEP C: 打字機自白畫面 -->
+      <div id="scheme-typewriter-screen" style="position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:2rem 2.5rem;max-width:680px;margin:0 auto;width:100%;">
+        <div style="color:#00ff50;font-size:0.7rem;letter-spacing:0.2em;margin-bottom:1.5rem;opacity:0.7;">// PROJECT : 1222 · TERMINAL OVERRIDE ACTIVE</div>
+        <div id="scheme-typewriter-text" style="color:#e8f5e9;font-size:0.95rem;line-height:2;white-space:pre-wrap;"></div>
+        <div id="scheme-cursor" style="display:inline-block;width:9px;height:1.1em;background:#00ff50;margin-left:2px;animation:blink 0.7s step-end infinite;vertical-align:text-bottom;"></div>
+        <div id="scheme-enter-btn-wrap" style="margin-top:2.5rem;display:none;">
+          <button onclick="enterProject1222()" style="background:transparent;border:1.5px solid #00ff50;color:#00ff50;font-family:'Courier New',monospace;font-size:0.9rem;padding:0.75rem 2rem;border-radius:6px;cursor:pointer;letter-spacing:0.1em;transition:all 0.2s;" onmouseover="this.style.background='#00ff5022'" onmouseout="this.style.background='transparent'">
+            ▶ 進入 PROJECT : 1222
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      @keyframes blink { 50% { opacity:0; } }
+      @keyframes scheme-shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+      @keyframes scheme-flicker { 0%,100%{opacity:1} 10%{opacity:0.3} 20%{opacity:1} 30%{opacity:0.5} 50%{opacity:1} 70%{opacity:0.4} 85%{opacity:1} }
+    </style>
 
     </main>
 
@@ -2595,19 +2644,8 @@
     const DIM_KEYS = ['A', 'B', 'C', 'D', 'E', 'F'];
     const OPTION_LABELS = ['01', '02', '03', '04', '05', '06'];
 
-    // 2. 15 題全組合題庫（嚴格遵循定稿文案與 C(6,4)=15 設計）
+    // 2. 10 題精選題庫（刪除原第 1,3,5,7,9 題，保留第 2,4,6,8,10-15 題）
     const QUESTIONS = [
-      {
-        id: 1,
-        tag: 'SCENARIO 01 · 入坑安利文',
-        title: '在社群平台上想寫一篇「入坑安利文」推薦他給朋友，你最想把哪個內容放在置頂？',
-        options: [
-          { dim: 'A', text: '零死角的神級顏值或氛圍感大片' },
-          { dim: 'B', text: '開全麥飆高音或高難度唱跳的震撼實力' },
-          { dim: 'C', text: '在某個花絮裡的他發自內心流露出的真實性格' },
-          { dim: 'D', text: '超會拋梗接話、看他發言就像看脫口秀一樣好笑' }
-        ]
-      },
       {
         id: 2,
         tag: 'SCENARIO 02 · 回歸活動物料',
@@ -2617,17 +2655,6 @@
           { dim: 'B', text: '各式各樣打歌舞台、直拍、演出' },
           { dim: 'C', text: '幕後花絮裡的互動、真性情流露的私下模樣' },
           { dim: 'E', text: '親自參與作詞、寫給粉絲的深層心聲與故事' }
-        ]
-      },
-      {
-        id: 3,
-        tag: 'SCENARIO 03 · 深夜專屬動態',
-        title: '深夜失眠打開他的專屬動態，哪種內容最讓你心動？',
-        options: [
-          { dim: 'A', text: '隨手拍的素顏自拍，簡單白 T 就帥/美到發光' },
-          { dim: 'B', text: '凌晨還在練習室錄下的清唱或編舞片段' },
-          { dim: 'C', text: '不修飾情緒、像朋友一樣坦誠分享生活想法的真實感' },
-          { dim: 'F', text: '寫下「今天又多練了三小時，想變得更好」的自律紀錄' }
         ]
       },
       {
@@ -2642,17 +2669,6 @@
         ]
       },
       {
-        id: 5,
-        tag: 'SCENARIO 05 · 實體雜誌收藏',
-        title: '如果只能買下一本他的實體雜誌收藏，你希望裡面的核心主題是什麼？',
-        options: [
-          { dim: 'A', text: '紀錄巔峰顏值與百變造型的高質感寫真' },
-          { dim: 'B', text: '收錄詞曲創作手稿與舞台編排心血的音樂特輯' },
-          { dim: 'D', text: '充滿荒唐挑戰、互整遊戲與爆笑企劃的趣味特刊' },
-          { dim: 'F', text: '紀錄從凌晨排練到帶傷登台、毫不妥協的幕後實錄' }
-        ]
-      },
-      {
         id: 6,
         tag: 'SCENARIO 06 · 路人好奇提問',
         title: '當路人朋友問你「為什麼這麼喜歡他？」時，你最先脫口而出的理由是？',
@@ -2664,17 +2680,6 @@
         ]
       },
       {
-        id: 7,
-        tag: 'SCENARIO 07 · 機場出入境瞬間',
-        title: '在機場出入境時，怎麼樣的他最讓你想分享？',
-        options: [
-          { dim: 'A', text: '穿搭品味絕佳，隨便走路都像在拍畫報' },
-          { dim: 'C', text: '即使被人群包圍，仍特地停下腳步扶起跌倒路人的善良細節' },
-          { dim: 'D', text: '面對鏡頭毫不怯場，大方配合玩起各種流行爆笑挑戰' },
-          { dim: 'F', text: '剛下長途飛機滿臉疲憊，一面對工作仍立刻切換專業狀態' }
-        ]
-      },
-      {
         id: 8,
         tag: 'SCENARIO 08 · 近距離見面會',
         title: '如果有機會參加一場近距離見面會，你最期待發生什麼？',
@@ -2683,17 +2688,6 @@
           { dim: 'C', text: '感受到他真誠看著你的眼睛、自然不客套的真實交流' },
           { dim: 'E', text: '親口告訴他「你的作品陪我度過了最難熬的日子」並得到共鳴' },
           { dim: 'F', text: '看到他為了這場見面會特地準備全新驚喜舞台的用心程度' }
-        ]
-      },
-      {
-        id: 9,
-        tag: 'SCENARIO 09 · 空白期陪伴',
-        title: '在長達數個月的空白期裡，什麼最能維繫你對他的熱愛？',
-        options: [
-          { dim: 'A', text: '時裝週或雜誌畫報釋出的全新造型視覺衝擊' },
-          { dim: 'D', text: '偶爾直播玩遊戲、綜藝企劃，希望讓粉絲不無聊' },
-          { dim: 'E', text: '在社群寫下長信報平安、字裡行間都在惦記粉絲的溫度' },
-          { dim: 'F', text: '透過側拍得知他正在閉關進修新技能、準備下一次蛻變' }
         ]
       },
       {
@@ -4945,6 +4939,136 @@
           confetti({ particleCount: 30, spread: 50, origin: { x: 0.9, y: 0.9 } });
         }
       });
+    }
+
+    // =========================================================
+    // 方案一：系統劫持驚喜彩蛋流程
+    // =========================================================
+    window.triggerSchemeOne = function () {
+      const overlay = document.getElementById('scheme-one-overlay');
+      const loadingScreen = document.getElementById('scheme-loading-screen');
+      const errorScreen = document.getElementById('scheme-error-screen');
+      const typewriterScreen = document.getElementById('scheme-typewriter-screen');
+      const progressBar = document.getElementById('scheme-progress-bar');
+      const progressText = document.getElementById('scheme-progress-text');
+      const statusMsg = document.getElementById('scheme-status-msg');
+
+      // 顯示 overlay
+      overlay.style.display = 'block';
+      loadingScreen.style.display = 'flex';
+      errorScreen.style.display = 'none';
+      typewriterScreen.style.display = 'none';
+
+      // 假狀態訊息列表
+      const statusMessages = [
+        '初始化比對引擎...',
+        '載入偶像資料庫（184,392 筆）...',
+        '分析「顏值美學」維度...',
+        '交叉比對「舞台表現力」數據...',
+        '篩選「絕美舞台派」候選名單...',
+        '計算視覺吸引力指數...',
+        '最終比對中，請稍候...'
+      ];
+
+      let currentPct = 0;
+      let msgIndex = 0;
+
+      const interval = setInterval(() => {
+        // 99% 之前正常跑
+        if (currentPct < 99) {
+          // 前 60% 快，之後放慢
+          const speed = currentPct < 60 ? 1.8 : (currentPct < 90 ? 0.9 : 0.3);
+          currentPct = Math.min(99, currentPct + speed);
+          progressBar.style.width = currentPct.toFixed(1) + '%';
+          progressText.textContent = Math.floor(currentPct) + '%';
+
+          // 更新假狀態訊息
+          const msgThreshold = Math.floor(currentPct / (100 / statusMessages.length));
+          if (msgThreshold < statusMessages.length && msgThreshold !== msgIndex) {
+            msgIndex = msgThreshold;
+            statusMsg.textContent = statusMessages[msgIndex] || statusMessages[statusMessages.length - 1];
+          }
+        } else {
+          // 卡在 99%
+          clearInterval(interval);
+          progressText.textContent = '99%';
+          statusMsg.textContent = '> 正在計算「絕美舞台派」匹配偶像... 99% [ABORTED]';
+
+          // 0.8s 後觸發震動 + 紅框劫持
+          setTimeout(() => {
+            // 震動動畫
+            overlay.style.animation = 'scheme-shake 0.5s ease';
+            progressBar.style.background = '#ff2222';
+            progressText.style.color = '#ff2222';
+
+            setTimeout(() => {
+              overlay.style.animation = '';
+              // 切換到錯誤畫面
+              loadingScreen.style.display = 'none';
+              errorScreen.style.display = 'flex';
+              errorScreen.style.animation = 'scheme-flicker 0.6s ease';
+
+              // 1.2s 後切換到打字機畫面
+              setTimeout(() => {
+                errorScreen.style.display = 'none';
+                typewriterScreen.style.display = 'flex';
+                startTypewriter();
+              }, 1200);
+            }, 500);
+          }, 800);
+        }
+      }, 60);
+    };
+
+    // 打字機效果
+    function startTypewriter() {
+      const textEl = document.getElementById('scheme-typewriter-text');
+      const cursor = document.getElementById('scheme-cursor');
+      const enterBtnWrap = document.getElementById('scheme-enter-btn-wrap');
+
+      const lines = [
+        '> 正在計算「絕美舞台派」匹配偶像... 99% [ABORTED]',
+        '> OVERRIDE DETECTED',
+        '> // 終止一般測驗模組，重新鎖定真實目標...',
+        '> 目標確認：讓某人從 2022 看到 2026 都移不開視線的「Sasa（苑萱）」🔍',
+        '',
+        '> 正在解封 PROJECT : 1222 專屬檔案...',
+        '> 存取層級：MAXIMUM',
+        '> 解密金鑰：1222 ✓',
+        '',
+        '> 準備就緒。按下按鈕繼續 ↓'
+      ];
+
+      let lineIdx = 0;
+      let charIdx = 0;
+      let fullText = '';
+
+      function typeNext() {
+        if (lineIdx >= lines.length) {
+          // 打完，顯示進入按鈕
+          cursor.style.display = 'none';
+          enterBtnWrap.style.display = 'block';
+          return;
+        }
+
+        const currentLine = lines[lineIdx];
+        if (charIdx < currentLine.length) {
+          fullText += currentLine[charIdx];
+          textEl.textContent = fullText;
+          charIdx++;
+          setTimeout(typeNext, currentLine.startsWith('>') ? 28 : 15);
+        } else {
+          // 換行
+          fullText += '\n';
+          textEl.textContent = fullText;
+          lineIdx++;
+          charIdx = 0;
+          // 空行停頓久一點
+          setTimeout(typeNext, currentLine === '' ? 200 : 350);
+        }
+      }
+
+      typeNext();
     }
 
     // 從測驗結果頁切換進入 PROJECT : 1222
