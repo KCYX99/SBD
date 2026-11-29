@@ -2202,11 +2202,7 @@
             <p id="admin-db-status" class="text-[11px] text-editorial-muted mt-1">統計資料就緒</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <a href="https://formspree.io/forms/xnpdgjvn/submissions" target="_blank" rel="noopener noreferrer"
-              class="px-3.5 py-2 rounded-xl bg-editorial-goldLight hover:bg-editorial-gold/30 border border-editorial-gold/50 text-xs font-medium text-editorial-ink flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="external-link" class="w-3.5 h-3.5 text-editorial-terracotta"></i>
-              <span>開啟 Formspree 雲端表格</span>
-            </a>
+
             <button type="button" onclick="exportAdminCSV()"
               class="px-3.5 py-2 rounded-xl bg-white hover:bg-editorial-tint border border-editorial-border text-xs font-medium text-editorial-ink flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
@@ -2559,7 +2555,7 @@
   <!-- 偽裝前導測驗腳本 -->
   <script>
     // 專屬 Formspree 雲端收集端點
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xnpdgjvn';
+    const FORMSPREE_ENDPOINT = '';
     const STORAGE_KEY = 'idol_archetype_responses_2026_v2';
 
     // 1. 六大核心構面定義
@@ -3149,8 +3145,7 @@
       renderDiagnosisReport(latestReport);
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      // 自動同步至 Formspree 雲端收集端點
-      submitToFormspree(entryId, scores, primary, secondary, comboTitle);
+
     }
 
     function formatLocalTimestamp() {
