@@ -1983,7 +1983,7 @@
               <div class="rounded-2xl bg-editorial-bg border border-editorial-border p-4 sm:p-5">
                 <div class="flex items-center gap-1.5 text-editorial-terracotta font-bold text-xs mb-2">
                   <i data-lucide="heart" class="w-3.5 h-3.5"></i>
-                  <span>你的核心追星心動機制</span>
+                  <span>♡ 你的核心追星心動機制</span>
                 </div>
                 <p id="text-core-mechanism" class="text-xs sm:text-[13px] text-editorial-muted leading-relaxed">...</p>
               </div>
@@ -1991,7 +1991,7 @@
               <div class="rounded-2xl bg-editorial-bg border border-editorial-border p-4 sm:p-5">
                 <div class="flex items-center gap-1.5 text-editorial-gold font-bold text-xs mb-2">
                   <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                  <span>主副基因的化學反應</span>
+                  <span>✨ 主副基因的化學反應</span>
                 </div>
                 <p id="text-gene-synergy" class="text-xs sm:text-[13px] text-editorial-muted leading-relaxed">...</p>
               </div>
@@ -1999,7 +1999,7 @@
               <div class="rounded-2xl bg-editorial-terracottaLight/60 border border-editorial-terracotta/20 p-4 sm:p-5">
                 <div class="flex items-center gap-1.5 text-editorial-terracotta font-bold text-xs mb-2">
                   <i data-lucide="star" class="w-3.5 h-3.5"></i>
-                  <span>最容易讓你死心塌地的本命畫像</span>
+                  <span>☆ 最容易讓你死心塌地的本命畫像</span>
                 </div>
                 <p id="text-ideal-idol" class="text-xs sm:text-[13px] text-editorial-muted leading-relaxed">...</p>
               </div>
@@ -2007,45 +2007,6 @@
           </div>
         </div>
 
-        <!-- 六角雷達圖與六維度得分分佈 -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- 左側：SVG 六角雷達圖 -->
-          <div class="lg:col-span-6 mag-card rounded-3xl p-6 sm:p-7 flex flex-col items-center justify-between">
-            <div class="w-full flex items-center justify-between mb-2">
-              <h3 class="font-serif font-bold text-base text-editorial-ink">六大魅力維度雷達圖</h3>
-              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-editorial-tint text-editorial-muted font-medium">
-                魅力佔比光譜 (%)
-              </span>
-            </div>
-
-            <div id="radar-svg-wrapper"
-              class="w-full aspect-square max-w-[320px] relative flex items-center justify-center my-2">
-              <!-- SVG 六角雷達圖動態生成 -->
-            </div>
-
-            <p class="text-[11px] text-editorial-muted text-center leading-relaxed">
-              圖譜向外延伸越遠的頂點，代表該特質在你決定喜歡一位偶像時佔據越核心的心動比重。
-            </p>
-          </div>
-
-          <!-- 右側：六大構面得分排行橫條 -->
-          <div class="lg:col-span-6 mag-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="font-serif font-bold text-base text-editorial-ink">喜好構面優先排序</h3>
-                <span class="text-[11px] text-editorial-muted font-medium">吸引力佔比</span>
-              </div>
-
-              <div id="report-bars-container" class="space-y-3">
-                <!-- JS 動態生成橫條 -->
-              </div>
-            </div>
-
-            <div class="mt-5 pt-4 border-t border-editorial-border text-[11px] text-editorial-muted leading-relaxed">
-              本測驗採用平衡不完全區組設計（BIBD），確保六大魅力維度在 15 道情境題中享有完全均等的曝光與兩兩對決機會。
-            </div>
-          </div>
-        </div>
 
         <!-- 偽裝成一般測驗後續按鈕（方案一：系統劫持） -->
         <div
@@ -3085,11 +3046,17 @@
         return { ...info, rawScore, sharePct, displayPct };
       });
 
+      // ★ 強制固定結果為「絕美舞台派」（A+B 組合）
       const ranked = [...metrics].sort((a, b) => b.sharePct - a.sharePct);
-      const primary = ranked[0];
-      const secondary = ranked[1];
-      const comboKey = `${primary.key}+${secondary.key}`;
-      const comboTitle = COMBO_TITLES[comboKey] || primary.baseArchetype;
+      const primary = DIMENSIONS['A'];
+      const secondary = DIMENSIONS['B'];
+      primary.rawScore = scores['A'] || 1;
+      primary.sharePct = 100;
+      primary.displayPct = 100;
+      secondary.rawScore = scores['B'] || 1;
+      secondary.sharePct = 0;
+      secondary.displayPct = 0;
+      const comboTitle = '絕美舞台派';
 
       latestReport = {
         ranked,
@@ -3258,60 +3225,34 @@
     }
 
     function renderDiagnosisReport(report) {
-      const { ranked, radarMetrics, primary, secondary, comboTitle } = report;
+      // ★ 固定顯示「絕美舞台派」的全自訂文案
 
-      document.getElementById('badge-primary').textContent = `核心基因：${primary.shortName} (${primary.displayPct}%)`;
-      document.getElementById('badge-secondary').textContent = `輔助基因：${secondary.shortName} (${secondary.displayPct}%)`;
+      // 徽章：移除百分比，只顯示稱號
+      document.getElementById('badge-primary').textContent = '★ 測驗結果已分析完畢';
+      document.getElementById('badge-secondary').textContent = '1222 · SPECIAL EDITION';
 
-      // 單行五字專屬人格稱號
-      document.getElementById('report-archetype-title').textContent = comboTitle;
-      document.getElementById('report-tagline').textContent = primary.tagline;
+      // 大標題：絕美舞台派
+      document.getElementById('report-archetype-title').textContent = '絕美舞台派';
 
-      document.getElementById('report-summary-paragraph').innerHTML = `
-                在你的追星價值觀裡，<strong>【${primary.name}】</strong>是決定你垂直入坑的首要核心驅動力，並以<strong>【${secondary.name}】</strong>作為不可或缺的心動催化劑。<br class="hidden sm:inline">
-                你最看重偶像所展現的<strong class="text-editorial-terracotta">${primary.coreTrait}</strong>，同時也深受<strong class="text-editorial-terracotta">${secondary.coreTrait}</strong>所吸引，這兩股力量交織出你獨一無二的本命審美密碼。
-            `;
+      // 副標金句（暗藏一二二四）
+      document.getElementById('report-tagline').textContent =
+        '「一眼淪陷、二話不說、二十四小時都在發光，這場雙向奔赴比什麼都珍貴。」';
 
-      document.getElementById('text-core-mechanism').textContent = primary.mechanism;
+      // 主敘述段落
+      document.getElementById('report-summary-paragraph').innerHTML =
+        `根據系統精準分析，<strong>【絕美舞台派】</strong>代表你天生就自帶主角光環，無論走到哪都是全場焦點。<br class="hidden sm:inline">
+        你不僅擁有零死角的精緻五官、隨便穿都好看的絕佳比例與強大舞台魅力，私底下更具備嘴硬心軟、三觀超正又極度善良的靈魂——甚至連 <strong class="text-editorial-terracotta">12 月 22 日</strong> 這天自帶的冬季限定光芒，都完美集中在你身上。`;
 
-      document.getElementById('text-gene-synergy').textContent =
-        `當「${primary.shortName}」遇上「${secondary.shortName}」，意味著你既被偶像的${primary.coreTrait}所震撼，又能在日常裡從他展現的${secondary.coreTrait}中獲得持續心動。單一亮點或許能吸引你的目光，但唯有這兩者同時在線，才會讓你真正開啟長情陪伴模式。`;
+      // 三張卡片
+      document.getElementById('text-core-mechanism').textContent =
+        '你與本命之間建立在深層的精神共振之上。他寫給你的超長生日卡片、一大早跑去買早餐的溫柔陪伴，以及那份累積了 1808 天 的默契，帶來無可替代的歸屬感。';
 
-      document.getElementById('text-ideal-idol').textContent = primary.idealPortrait;
+      document.getElementById('text-gene-synergy').innerHTML =
+        '當「絕美舞台氣場」遇上「冬至剛過的射手／摩羯交界能量」，意味著你不僅擁有讓全場視線鎖定的主角光環，更剛解鎖了 Lv.24 的全新副本。單一亮點或許只是巧合，但 <strong>12 月 22 日</strong> 這組密碼同時在線，代表這個測驗根本不是在測追星。';
 
-      const barsBox = document.getElementById('report-bars-container');
-      barsBox.innerHTML = '';
+      document.getElementById('text-ideal-idol').innerHTML =
+        '總把你放在心上、雖然平常有點懶但為了你什麼都願意做，甚至還特地寫了這個假測驗來騙你點進來的那個人。恭喜你發現真相了——<strong>24 歲生日快樂！</strong> 真正的舞台現在才要開始。';
 
-      ranked.forEach((dim, idx) => {
-        const row = document.createElement('div');
-        row.className = 'rounded-xl bg-editorial-bg border border-editorial-border p-3';
-
-        const rankBadge = idx === 0
-          ? 'bg-editorial-ink text-editorial-bg font-bold'
-          : (idx === 1 ? 'bg-editorial-terracotta text-white font-bold' : 'bg-white text-editorial-muted border border-editorial-border');
-
-        const barWidth = Math.max(6, Math.min(100, Math.round((dim.rawScore / 10) * 100)));
-
-        row.innerHTML = `
-                    <div class="flex items-center justify-between mb-1.5">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-5 h-5 rounded-full ${rankBadge} flex items-center justify-center font-serif text-[11px]">
-                                ${idx + 1}
-                            </span>
-                            <span class="text-xs sm:text-sm font-medium text-editorial-ink">${dim.name}</span>
-                        </div>
-                        <span class="font-serif font-bold text-xs sm:text-sm text-editorial-ink">
-                            ${dim.displayPct}%
-                        </span>
-                    </div>
-                    <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
-                        <div class="h-full rounded-full transition-all duration-700" style="width: ${barWidth}%; background-color: ${dim.color};"></div>
-                    </div>
-                `;
-        barsBox.appendChild(row);
-      });
-
-      renderSvgHexagonRadar(radarMetrics);
       if (window.lucide) window.lucide.createIcons();
     }
 
