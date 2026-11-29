@@ -1983,7 +1983,7 @@
               <div class="rounded-2xl bg-editorial-bg border border-editorial-border p-4 sm:p-5">
                 <div class="flex items-center gap-1.5 text-editorial-terracotta font-bold text-xs mb-2">
                   <i data-lucide="heart" class="w-3.5 h-3.5"></i>
-                  <span>♡ 你的核心追星心動機制</span>
+                  <span>你的核心追星心動機制</span>
                 </div>
                 <p id="text-core-mechanism" class="text-xs sm:text-[13px] text-editorial-muted leading-relaxed">...</p>
               </div>
@@ -1991,7 +1991,7 @@
               <div class="rounded-2xl bg-editorial-bg border border-editorial-border p-4 sm:p-5">
                 <div class="flex items-center gap-1.5 text-editorial-gold font-bold text-xs mb-2">
                   <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                  <span>✨ 主副基因的化學反應</span>
+                  <span>主副基因的化學反應</span>
                 </div>
                 <p id="text-gene-synergy" class="text-xs sm:text-[13px] text-editorial-muted leading-relaxed">...</p>
               </div>
@@ -1999,7 +1999,7 @@
               <div class="rounded-2xl bg-editorial-terracottaLight/60 border border-editorial-terracotta/20 p-4 sm:p-5">
                 <div class="flex items-center gap-1.5 text-editorial-terracotta font-bold text-xs mb-2">
                   <i data-lucide="star" class="w-3.5 h-3.5"></i>
-                  <span>☆ 最容易讓你死心塌地的本命畫像</span>
+                  <span>最容易讓你死心塌地的本命畫像</span>
                 </div>
                 <p id="text-ideal-idol" class="text-xs sm:text-[13px] text-editorial-muted leading-relaxed">...</p>
               </div>
@@ -2031,54 +2031,130 @@
         </div>
       </section>
 
-    <!-- =========================================================
+      <!-- =========================================================
          方案一：系統劫持 Overlay（隱藏，triggerSchemeOne 控制）
          ========================================================= -->
-    <div id="scheme-one-overlay" style="display:none; position:fixed; inset:0; z-index:9999; background:#0d0d0d; font-family:'Courier New',monospace; overflow:hidden;">
-      <!-- 網格背景 -->
-      <div id="scheme-grid-bg" style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,80,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,80,0.04) 1px,transparent 1px);background-size:28px 28px;"></div>
-
-      <!-- STEP A: 假進度條畫面 -->
-      <div id="scheme-loading-screen" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;">
-        <div style="color:#c49a6c;font-size:11px;letter-spacing:0.25em;margin-bottom:1.5rem;text-transform:uppercase;">IDOL ARCHETYPE SYSTEM · 本命比對模組</div>
-        <div style="color:#f5f0e8;font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">正在比對「絕美舞台派」匹配偶像資料庫...</div>
-        <div style="color:#888;font-size:0.8rem;margin-bottom:2rem;">請稍候，系統正在從 184,392 筆資料中為你篩選</div>
-
-        <!-- 進度條 -->
-        <div style="width:min(420px,90%);background:#1a1a1a;border:1px solid #333;border-radius:4px;height:10px;overflow:hidden;position:relative;margin-bottom:0.75rem;">
-          <div id="scheme-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#c49a6c,#b86b4b);border-radius:4px;transition:width 0.08s linear;"></div>
+      <div id="scheme-one-overlay"
+        style="display:none; position:fixed; inset:0; z-index:9999; background:#0d0d0d; font-family:'Courier New',monospace; overflow:hidden;">
+        <!-- 網格背景 -->
+        <div id="scheme-grid-bg"
+          style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,80,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,80,0.04) 1px,transparent 1px);background-size:28px 28px;">
         </div>
-        <div id="scheme-progress-text" style="color:#c49a6c;font-size:0.85rem;font-weight:700;margin-bottom:1.5rem;">0%</div>
 
-        <!-- 假狀態訊息 -->
-        <div id="scheme-status-msg" style="color:#555;font-size:0.75rem;letter-spacing:0.05em;">初始化比對引擎...</div>
-      </div>
+        <!-- STEP A: 假進度條畫面 -->
+        <div id="scheme-loading-screen"
+          style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;">
+          <div
+            style="color:#c49a6c;font-size:11px;letter-spacing:0.25em;margin-bottom:1.5rem;text-transform:uppercase;">
+            IDOL ARCHETYPE SYSTEM · 本命比對模組</div>
+          <div style="color:#f5f0e8;font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">正在比對「絕美舞台派」匹配偶像資料庫...</div>
+          <div style="color:#888;font-size:0.8rem;margin-bottom:2rem;">請稍候，系統正在從 184,392 筆資料中為你篩選</div>
 
-      <!-- STEP B: 錯誤閃爍畫面 -->
-      <div id="scheme-error-screen" style="position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;border:3px solid #ff2222;box-shadow:0 0 60px rgba(255,34,34,0.3) inset;">
-        <div style="color:#ff2222;font-size:0.75rem;letter-spacing:0.3em;margin-bottom:1rem;">⚠ SYSTEM ALERT</div>
-        <div style="color:#ff4444;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem;">ERR_1222</div>
-        <div style="color:#ffcccc;font-size:0.9rem;line-height:1.6;">偵測到最高權限覆寫請求<br>正常測驗模組即將被終止...</div>
-      </div>
+          <!-- 進度條 -->
+          <div
+            style="width:min(420px,90%);background:#1a1a1a;border:1px solid #333;border-radius:4px;height:10px;overflow:hidden;position:relative;margin-bottom:0.75rem;">
+            <div id="scheme-progress-bar"
+              style="height:100%;width:0%;background:linear-gradient(90deg,#c49a6c,#b86b4b);border-radius:4px;transition:width 0.08s linear;">
+            </div>
+          </div>
+          <div id="scheme-progress-text" style="color:#c49a6c;font-size:0.85rem;font-weight:700;margin-bottom:1.5rem;">
+            0%</div>
 
-      <!-- STEP C: 打字機自白畫面 -->
-      <div id="scheme-typewriter-screen" style="position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:2rem 2.5rem;max-width:680px;margin:0 auto;width:100%;">
-        <div style="color:#00ff50;font-size:0.7rem;letter-spacing:0.2em;margin-bottom:1.5rem;opacity:0.7;">// PROJECT : 1222 · TERMINAL OVERRIDE ACTIVE</div>
-        <div id="scheme-typewriter-text" style="color:#e8f5e9;font-size:0.95rem;line-height:2;white-space:pre-wrap;"></div>
-        <div id="scheme-cursor" style="display:inline-block;width:9px;height:1.1em;background:#00ff50;margin-left:2px;animation:blink 0.7s step-end infinite;vertical-align:text-bottom;"></div>
-        <div id="scheme-enter-btn-wrap" style="margin-top:2.5rem;display:none;">
-          <button onclick="enterProject1222()" style="background:transparent;border:1.5px solid #00ff50;color:#00ff50;font-family:'Courier New',monospace;font-size:0.9rem;padding:0.75rem 2rem;border-radius:6px;cursor:pointer;letter-spacing:0.1em;transition:all 0.2s;" onmouseover="this.style.background='#00ff5022'" onmouseout="this.style.background='transparent'">
-            ▶ 進入 PROJECT : 1222
-          </button>
+          <!-- 假狀態訊息 -->
+          <div id="scheme-status-msg" style="color:#555;font-size:0.75rem;letter-spacing:0.05em;">初始化比對引擎...</div>
+        </div>
+
+        <!-- STEP B: 錯誤閃爍畫面 -->
+        <div id="scheme-error-screen"
+          style="position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;border:3px solid #ff2222;box-shadow:0 0 60px rgba(255,34,34,0.3) inset;">
+          <div style="color:#ff2222;font-size:0.75rem;letter-spacing:0.3em;margin-bottom:1rem;">⚠ SYSTEM ALERT</div>
+          <div style="color:#ff4444;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem;">ERR_1222</div>
+          <div style="color:#ffcccc;font-size:0.9rem;line-height:1.6;">偵測到最高權限覆寫請求<br>正常測驗模組即將被終止...</div>
+        </div>
+
+        <!-- STEP C: 打字機自白畫面 -->
+        <div id="scheme-typewriter-screen"
+          style="position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:2rem 2.5rem;max-width:680px;margin:0 auto;width:100%;">
+          <div style="color:#00ff50;font-size:0.7rem;letter-spacing:0.2em;margin-bottom:1.5rem;opacity:0.7;">// PROJECT
+            : 1222 · TERMINAL OVERRIDE ACTIVE</div>
+          <div id="scheme-typewriter-text" style="color:#e8f5e9;font-size:0.95rem;line-height:2;white-space:pre-wrap;">
+          </div>
+          <div id="scheme-cursor"
+            style="display:inline-block;width:9px;height:1.1em;background:#00ff50;margin-left:2px;animation:blink 0.7s step-end infinite;vertical-align:text-bottom;">
+          </div>
+          <div id="scheme-enter-btn-wrap" style="margin-top:2.5rem;display:none;">
+            <button onclick="enterProject1222()"
+              style="background:transparent;border:1.5px solid #00ff50;color:#00ff50;font-family:'Courier New',monospace;font-size:0.9rem;padding:0.75rem 2rem;border-radius:6px;cursor:pointer;letter-spacing:0.1em;transition:all 0.2s;"
+              onmouseover="this.style.background='#00ff5022'" onmouseout="this.style.background='transparent'">
+              ▶ 進入 PROJECT : 1222
+            </button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <style>
-      @keyframes blink { 50% { opacity:0; } }
-      @keyframes scheme-shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
-      @keyframes scheme-flicker { 0%,100%{opacity:1} 10%{opacity:0.3} 20%{opacity:1} 30%{opacity:0.5} 50%{opacity:1} 70%{opacity:0.4} 85%{opacity:1} }
-    </style>
+      <style>
+        @keyframes blink {
+          50% {
+            opacity: 0;
+          }
+        }
+
+        @keyframes scheme-shake {
+
+          0%,
+          100% {
+            transform: translateX(0)
+          }
+
+          20% {
+            transform: translateX(-8px)
+          }
+
+          40% {
+            transform: translateX(8px)
+          }
+
+          60% {
+            transform: translateX(-5px)
+          }
+
+          80% {
+            transform: translateX(5px)
+          }
+        }
+
+        @keyframes scheme-flicker {
+
+          0%,
+          100% {
+            opacity: 1
+          }
+
+          10% {
+            opacity: 0.3
+          }
+
+          20% {
+            opacity: 1
+          }
+
+          30% {
+            opacity: 0.5
+          }
+
+          50% {
+            opacity: 1
+          }
+
+          70% {
+            opacity: 0.4
+          }
+
+          85% {
+            opacity: 1
+          }
+        }
+      </style>
 
     </main>
 
