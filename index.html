@@ -159,7 +159,7 @@
     .single-line-archetype {
       white-space: nowrap;
       font-family: 'Noto Serif TC', serif;
-      font-size: clamp(1.75rem, 6.4vw, 2.85rem);
+      font-size: clamp(1.45rem, 6vw, 2.75rem);
       line-height: 1.2;
     }
 
@@ -827,7 +827,7 @@
 
     #p1222-root .proof-box img {
       width: 100%;
-      max-height: 260px;
+      max-height: 480px;
       object-fit: contain;
       border-radius: 8px;
       margin-bottom: 10px;
@@ -1750,14 +1750,6 @@
           </div>
         </div>
       </button>
-
-      <!-- 右上角研究員統計後台入口 -->
-      <button type="button" onclick="openAdminGate()"
-        class="px-3 py-1.5 rounded-full bg-white hover:bg-editorial-tint border border-editorial-border text-[11px] tracking-widest font-medium text-editorial-muted hover:text-editorial-ink flex items-center gap-1.5 transition cursor-pointer"
-        aria-label="Admin Analytics">
-        <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-editorial-terracotta"></i>
-        <span>ADMIN</span>
-      </button>
     </header>
 
     <!-- 全域提示氣泡 Toast -->
@@ -1924,11 +1916,10 @@
                 <p class="text-xs tracking-[0.2em] uppercase text-editorial-gold font-medium">
                   YOUR IDOL DNA PROFILE
                 </p>
-                <!-- 雲端同步狀態提示徽章 -->
-                <span id="cloud-sync-badge"
-                  class="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-editorial-tint text-editorial-muted font-medium">
-                  <i data-lucide="cloud" class="w-3 h-3 text-editorial-gold"></i>
-                  <span>正在同步研究數據...</span>
+                <span
+                  class="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-editorial-terracottaLight text-editorial-terracotta border border-editorial-terracotta/25 font-medium">
+                  <i data-lucide="sparkles" class="w-3 h-3"></i>
+                  <span>12/22 生日特別鑑定</span>
                 </span>
               </div>
               <!-- 單行結果頁主標題 -->
@@ -2008,24 +1999,24 @@
         </div>
 
 
-        <!-- 偽裝成一般測驗後續按鈕（方案一：系統劫持） -->
+        <!-- 直接破題引導按鈕（方案一：系統劫持進入 PROJECT : 1222） -->
         <div
-          class="mag-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden border-editorial-gold/50 bg-gradient-to-br from-white via-[#FCFBF8] to-[#F6EAE4]/60">
+          class="mag-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden border-2 border-editorial-terracotta/50 bg-gradient-to-br from-white via-[#FCFBF8] to-[#F6EAE4] shadow-lg">
           <div
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-editorial-goldLight text-editorial-ink text-[11px] font-medium tracking-widest uppercase mb-3 border border-editorial-gold/35">
-            <i data-lucide="list-checks" class="w-3.5 h-3.5 text-editorial-terracotta"></i>
-            <span>BONUS RESULT · 本命推薦清單</span>
+            class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-editorial-terracottaLight text-editorial-terracotta text-[11px] font-bold tracking-widest uppercase mb-3 border border-editorial-terracotta/30">
+            <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+            <span>BIRTHDAY SURPRISE · 真相揭曉入口</span>
           </div>
           <h3 class="font-serif font-bold text-lg sm:text-xl text-editorial-ink mb-2">
-            根據你的「絕美舞台派」基因，系統已為你篩選推薦名單
+            追星測驗只是偽裝！專為「1222 壽星」準備的生日驚喜在這裡 👇
           </h3>
           <p class="text-xs sm:text-sm text-editorial-muted max-w-md mx-auto leading-relaxed mb-5">
-            我們依據你的測驗結果，從資料庫中比對出最符合你審美基因的本命偶像推薦清單，點擊即可查看完整分析。
+            別再看推薦偶像名單了——真正的主角就是你！點擊下方按鈕，立刻解鎖為你籌備的 24 歲生日秘密關卡。
           </p>
           <button type="button" id="enter-surprise-btn" onclick="triggerSchemeOne()"
-            class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl btn-editorial text-sm sm:text-base font-medium cursor-pointer shadow-md">
-            <i data-lucide="search" class="w-4 h-4 text-editorial-gold"></i>
-            <span>查看「絕美舞台派」推薦本命清單</span>
+            class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-editorial-terracotta hover:bg-editorial-ink text-white text-sm sm:text-base font-bold cursor-pointer shadow-lg transition-all hover:-translate-y-0.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-editorial-goldLight"></i>
+            <span>點擊開啟「1222 壽星專屬」生日驚喜</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
         </div>
@@ -2046,9 +2037,9 @@
           style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;">
           <div
             style="color:#c49a6c;font-size:11px;letter-spacing:0.25em;margin-bottom:1.5rem;text-transform:uppercase;">
-            IDOL ARCHETYPE SYSTEM · 本命比對模組</div>
-          <div style="color:#f5f0e8;font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">正在比對「絕美舞台派」匹配偶像資料庫...</div>
-          <div style="color:#888;font-size:0.8rem;margin-bottom:2rem;">請稍候，系統正在從 184,392 筆資料中為你篩選</div>
+            IDOL ARCHETYPE SYSTEM · 1222 檔案解析模組</div>
+          <div style="color:#f5f0e8;font-size:1.1rem;font-weight:600;margin-bottom:0.5rem;">正在載入「1222 壽星專屬」秘密檔案...</div>
+          <div style="color:#888;font-size:0.8rem;margin-bottom:2rem;">請稍候，系統正在解密專屬於你的生日企劃</div>
 
           <!-- 進度條 -->
           <div
@@ -2165,121 +2156,6 @@
     </footer>
 
     <!-- =========================================================
-         研究員管理後台密碼驗證彈窗
-         ========================================================= -->
-    <div id="admin-gate-modal"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/35 backdrop-blur-xs p-4">
-      <div class="mag-card rounded-2xl max-w-sm w-full p-6 text-center">
-        <div
-          class="w-11 h-11 rounded-full bg-editorial-tint border border-editorial-border flex items-center justify-center mx-auto mb-3">
-          <i data-lucide="lock" class="w-4 h-4 text-editorial-ink"></i>
-        </div>
-        <h3 class="font-serif text-lg font-bold text-editorial-ink mb-1">研究員統計後台</h3>
-        <p class="text-xs text-editorial-muted mb-4">請輸入存取密碼</p>
-        <input type="password" id="admin-passcode-input" placeholder="••••" maxlength="16"
-          onkeydown="if(event.key==='Enter') verifyAdminPasscode()"
-          class="w-full bg-editorial-bg border border-editorial-border focus:border-editorial-gold rounded-xl px-4 py-2.5 text-center font-bold tracking-widest text-editorial-ink mb-4 focus:outline-none">
-        <div class="flex gap-3">
-          <button type="button" onclick="closeAdminGate()"
-            class="flex-1 py-2.5 rounded-xl bg-white hover:bg-editorial-tint border border-editorial-border text-xs font-medium text-editorial-ink cursor-pointer">取消</button>
-          <button type="button" onclick="verifyAdminPasscode()"
-            class="flex-1 py-2.5 rounded-xl btn-editorial text-xs font-medium cursor-pointer">確認進入</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- =========================================================
-         研究員數據分析儀表板彈窗
-         ========================================================= -->
-    <div id="admin-dashboard-modal"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
-      <div class="mag-card rounded-3xl max-w-4xl w-full p-5 sm:p-8 my-auto max-h-[90vh] overflow-y-auto">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-editorial-border mb-5">
-          <div>
-            <p class="text-[11px] tracking-widest uppercase text-editorial-terracotta font-medium mb-1">RESEARCH
-              ANALYTICS</p>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-editorial-ink">六大人格分布與樣本統計儀表板</h2>
-            <p id="admin-db-status" class="text-[11px] text-editorial-muted mt-1">統計資料就緒</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-
-            <button type="button" onclick="exportAdminCSV()"
-              class="px-3.5 py-2 rounded-xl bg-white hover:bg-editorial-tint border border-editorial-border text-xs font-medium text-editorial-ink flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>匯出本機 CSV</span>
-            </button>
-            <button type="button" onclick="clearAdminRecords()"
-              class="px-3.5 py-2 rounded-xl bg-white hover:bg-red-50 border border-editorial-border hover:border-red-300 text-xs font-medium text-red-700 flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              <span>清除本機資料</span>
-            </button>
-            <button type="button" onclick="closeAdminDashboard()"
-              class="px-4 py-2 rounded-xl btn-editorial text-xs font-medium cursor-pointer">
-              關閉
-            </button>
-          </div>
-        </div>
-
-        <!-- 頂部三張 KPI 卡 -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6">
-          <div class="rounded-2xl bg-editorial-bg border border-editorial-border p-4">
-            <p class="text-[11px] text-editorial-muted mb-1">本機回收樣本數 (N)</p>
-            <p id="stat-total-n" class="font-serif font-bold text-2xl sm:text-3xl text-editorial-ink">0</p>
-          </div>
-          <div class="rounded-2xl bg-editorial-bg border border-editorial-border p-4">
-            <p class="text-[11px] text-editorial-muted mb-1">冠軍追星人格佔比 (#1)</p>
-            <p id="stat-top-archetype"
-              class="font-serif font-bold text-base sm:text-lg text-editorial-terracotta truncate">尚無資料</p>
-          </div>
-          <div class="rounded-2xl bg-editorial-bg border border-editorial-border p-4">
-            <p class="text-[11px] text-editorial-muted mb-1">同分決勝題觸發率</p>
-            <p id="stat-tie-rate" class="font-serif font-bold text-2xl sm:text-3xl text-editorial-gold">0%</p>
-          </div>
-        </div>
-
-        <!-- 六大人格分布長條圖 & 六大構面平均分數 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-          <div class="rounded-2xl bg-white border border-editorial-border p-5">
-            <h3 class="font-serif font-bold text-sm text-editorial-ink mb-3">六大核心維度人數分布</h3>
-            <div id="admin-archetype-bars" class="space-y-3 text-xs">
-              <p class="text-editorial-muted">載入統計中...</p>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-white border border-editorial-border p-5">
-            <h3 class="font-serif font-bold text-sm text-editorial-ink mb-3">六大構面全體平均得分 (0–10)</h3>
-            <div id="admin-avg-bars" class="space-y-3 text-xs">
-              <p class="text-editorial-muted">載入統計中...</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 個別作答紀錄明細表 -->
-        <div class="rounded-2xl bg-white border border-editorial-border p-5">
-          <h3 class="font-serif font-bold text-sm text-editorial-ink mb-3">本機作答紀錄明細（所有跨裝置作答皆已同步至 Formspree 雲端）</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b border-editorial-border text-editorial-muted">
-                  <th class="py-2 px-2 font-medium">時間</th>
-                  <th class="py-2 px-2 font-medium">主副五字人格</th>
-                  <th class="py-2 px-2 font-medium">第一 / 第二維度</th>
-                  <th class="py-2 px-2 font-medium">A / B / C / D / E / F 得分</th>
-                  <th class="py-2 px-2 font-medium">雲端同步</th>
-                </tr>
-              </thead>
-              <tbody id="admin-recent-logs" class="divide-y divide-editorial-border/60">
-                <tr>
-                  <td colspan="5" class="py-4 text-center text-editorial-muted">尚無樣本紀錄</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- =========================================================
          測驗核心邏輯腳本
          ========================================================= -->
   </div>
@@ -2359,7 +2235,7 @@
           <!-- 布丁狗舉重趣味打氣卡片 -->
           <div class="purin-gym-card">
             <img src="Pudin/pompompurin%20lifting%20weights.jpg" class="purin-gym-img" alt="賣力舉重的布丁狗">
-            <div class="purin-gym-speech">布丁狗：「工程師寫程式就像在舉重一樣賣力...猜猜看花了幾小時？🍮」</div>
+            <div class="purin-gym-speech">布丁狗：「猜猜看準備你生日總共花了幾小時？🍮」</div>
           </div>
 
           <!-- 猜中後顯示工時證明圖片 -->
@@ -2811,14 +2687,6 @@
       }
     });
 
-    // 快捷鍵 Ctrl+Shift+A 開啟研究員統計後台
-    window.addEventListener('keydown', (e) => {
-      if (!document.body.classList.contains('p1222-mode') && e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-        e.preventDefault();
-        openAdminGate();
-      }
-    });
-
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -3118,7 +2986,7 @@
         return { ...info, rawScore, sharePct, displayPct };
       });
 
-      // ★ 強制固定結果為「絕美舞台派」（A+B 組合）
+      // ★ 強制固定結果為「1222 壽星專屬派」（直接破題）
       const ranked = [...metrics].sort((a, b) => b.sharePct - a.sharePct);
       const primary = DIMENSIONS['A'];
       const secondary = DIMENSIONS['B'];
@@ -3128,7 +2996,7 @@
       secondary.rawScore = scores['B'] || 1;
       secondary.sharePct = 0;
       secondary.displayPct = 0;
-      const comboTitle = '絕美舞台派';
+      const comboTitle = '1222 壽星專屬派';
 
       latestReport = {
         ranked,
@@ -3296,33 +3164,33 @@
     }
 
     function renderDiagnosisReport(report) {
-      // ★ 固定顯示「絕美舞台派」的全自訂文案
+      // ★ 固定顯示「1222 壽星專屬派」直接破題文案（想改標題、副標或卡片內文請改這裡；卡片小標在 HTML L1973-1997）
 
-      // 徽章：移除百分比，只顯示稱號
-      document.getElementById('badge-primary').textContent = '★ 測驗結果已分析完畢';
-      document.getElementById('badge-secondary').textContent = '1222 · SPECIAL EDITION';
+      // 徽章：直接破題
+      document.getElementById('badge-primary').textContent = '🎂 測驗破題：根本不是測追星';
+      document.getElementById('badge-secondary').textContent = 'SASA · 12/22 Lv.24 生日企劃';
 
-      // 大標題：絕美舞台派
-      document.getElementById('report-archetype-title').textContent = '絕美舞台派';
+      // 大標題：直接破題改名
+      document.getElementById('report-archetype-title').textContent = '1222 壽星專屬派';
 
-      // 副標金句（暗藏一二二四）
+      // 副標金句（暗藏一二二四 + 直接點破）
       document.getElementById('report-tagline').textContent =
-        '「一眼淪陷、二話不說、二十四小時都在發光，這場雙向奔赴比什麼都珍貴。」';
+        '「一眼淪陷、二話不說、二十四小時都在發光——其實這個測驗是專為 12/22 的你做的！」';
 
       // 主敘述段落
       document.getElementById('report-summary-paragraph').innerHTML =
-        `根據系統精準分析，<strong>【絕美舞台派】</strong>代表你天生就自帶主角光環，無論走到哪都是全場焦點。<br class="hidden sm:inline">
-        你不僅擁有零死角的精緻五官、隨便穿都好看的絕佳比例與強大舞台魅力，私底下更具備嘴硬心軟、三觀超正又極度善良的靈魂——甚至連 <strong class="text-editorial-terracotta">12 月 22 日</strong> 這天自帶的冬季限定光芒，都完美集中在你身上。`;
+        `別再猜是哪位偶像了！<strong>【1222 壽星專屬派】</strong>代表你本人就是今天唯一的主角。<br class="hidden sm:inline">
+        你不僅擁有零死角的精緻五官、隨便穿都好看的絕佳比例與強大魅力，私底下更具備嘴硬心軟、三觀超正又極度善良的靈魂——甚至連 <strong class="text-editorial-terracotta">12 月 22 日</strong> 這天自帶的冬季限定光芒，都完美集中在 <strong class="text-editorial-terracotta">苑萱（Sasa）</strong> 身上。`;
 
       // 三張卡片
       document.getElementById('text-core-mechanism').textContent =
         '你與本命之間建立在深層的精神共振之上。他寫給你的超長生日卡片、一大早跑去買早餐的溫柔陪伴，以及那份累積了 1808 天 的默契，帶來無可替代的歸屬感。';
 
       document.getElementById('text-gene-synergy').innerHTML =
-        '當「絕美舞台氣場」遇上「冬至剛過的射手／摩羯交界能量」，意味著你不僅擁有讓全場視線鎖定的主角光環，更剛解鎖了 Lv.24 的全新副本。單一亮點或許只是巧合，但 <strong>12 月 22 日</strong> 這組密碼同時在線，代表這個測驗根本不是在測追星。';
+        '當「主角光環」遇上「冬至剛過的射手／摩羯交界能量」，意味著你剛解鎖了 Lv.24 的全新副本。單一亮點或許只是巧合，但 <strong>12 月 22 日</strong> 這組密碼同時在線，代表這個測驗從頭到尾都是為你寫的。';
 
       document.getElementById('text-ideal-idol').innerHTML =
-        '總把你放在心上、雖然平常有點懶但為了你什麼都願意做，甚至還特地寫了這個假測驗來騙你點進來的那個人。恭喜你發現真相了——<strong>24 歲生日快樂！</strong> 真正的舞台現在才要開始。';
+        '總把你放在心上、雖然平常有點懶但為了你什麼都願意做，甚至還特地寫了這個假測驗來騙你點進來的那個人。恭喜你發現真相了——<strong>24 歲生日快樂！快點擊下方按鈕進入真正的驚喜關卡 👇</strong>';
 
       if (window.lucide) window.lucide.createIcons();
     }
@@ -3468,206 +3336,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ---------------------------------------------------------
-    // 8. 研究員管理後台（密碼：2026）
-    // ---------------------------------------------------------
-    function openAdminGate() {
-      const modal = document.getElementById('admin-gate-modal');
-      const input = document.getElementById('admin-passcode-input');
-      input.value = '';
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => input.focus(), 60);
-    }
-
-    function closeAdminGate() {
-      const modal = document.getElementById('admin-gate-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function verifyAdminPasscode() {
-      const val = document.getElementById('admin-passcode-input').value.trim();
-      if (val === '2026') {
-        closeAdminGate();
-        const dash = document.getElementById('admin-dashboard-modal');
-        dash.classList.remove('hidden');
-        dash.classList.add('flex');
-        renderAdminDashboard();
-      } else {
-        showToast('存取密碼不正確', 'lock');
-      }
-    }
-
-    function closeAdminDashboard() {
-      const dash = document.getElementById('admin-dashboard-modal');
-      dash.classList.add('hidden');
-      dash.classList.remove('flex');
-    }
-
-    function getStoredRecords() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function clearAdminRecords() {
-      localStorage.removeItem(STORAGE_KEY);
-      renderAdminDashboard();
-      showToast('已清除本機樣本紀錄', 'trash-2');
-    }
-
-    function exportAdminCSV() {
-      const records = getStoredRecords();
-      if (records.length === 0) {
-        showToast('目前尚無本機資料可匯出', 'alert-circle');
-        return;
-      }
-      const headers = ['timestamp', 'persona', 'top1', 'top2', 'score_A', 'score_B', 'score_C', 'score_D', 'score_E', 'score_F', 'answers'];
-      const rows = records.map(r => {
-        const s = r.scores || {};
-        return [
-          r.createdAt || '',
-          r.comboTitle || '',
-          `${r.primaryDim || ''} (${r.primaryName || ''})`,
-          `${r.secondaryDim || ''} (${r.secondaryName || ''})`,
-          s.A ?? '',
-          s.B ?? '',
-          s.C ?? '',
-          s.D ?? '',
-          s.E ?? '',
-          s.F ?? '',
-          r.answers || ''
-        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
-      });
-
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `idol_archetype_data_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('已匯出本機 CSV 數據報表', 'check');
-    }
-
-    function renderAdminDashboard() {
-      const records = getStoredRecords();
-      const totalN = records.length;
-      const statusEl = document.getElementById('admin-db-status');
-
-      document.getElementById('stat-total-n').textContent = totalN;
-
-      if (totalN === 0) {
-        statusEl.textContent = '目前尚無本機緩存樣本（跨裝置作答請點擊上方開啟 Formspree 雲端表格）';
-        document.getElementById('stat-top-archetype').textContent = '尚無資料';
-        document.getElementById('stat-tie-rate').textContent = '0%';
-        document.getElementById('admin-archetype-bars').innerHTML = '<p class="text-editorial-muted">完成測驗後，本機統計數據將顯示於此。</p>';
-        document.getElementById('admin-avg-bars').innerHTML = '<p class="text-editorial-muted">尚無構面平均數據。</p>';
-        document.getElementById('admin-recent-logs').innerHTML = '<tr><td colspan="5" class="py-4 text-center text-editorial-muted">尚無本機樣本紀錄</td></tr>';
-        return;
-      }
-
-      statusEl.textContent = `已載入 ${totalN} 筆本機作答樣本（同步端點：xnpdgjvn）`;
-
-      const counts = {};
-      const sumScores = {};
-      DIM_KEYS.forEach(k => {
-        counts[k] = 0;
-        sumScores[k] = 0;
-      });
-
-      let tieCount = 0;
-
-      records.forEach(r => {
-        if (r.primaryDim && counts[r.primaryDim] !== undefined) {
-          counts[r.primaryDim]++;
-        }
-        if (r.tieBreakerUsed) tieCount++;
-        if (r.scores) {
-          DIM_KEYS.forEach(k => {
-            if (typeof r.scores[k] === 'number') {
-              sumScores[k] += r.scores[k];
-            }
-          });
-        }
-      });
-
-      const sortedArchetypes = DIM_KEYS
-        .map(k => ({ ...DIMENSIONS[k], count: counts[k] }))
-        .sort((a, b) => b.count - a.count);
-
-      const champion = sortedArchetypes[0];
-      const champPct = ((champion.count / totalN) * 100).toFixed(1);
-      document.getElementById('stat-top-archetype').textContent = `${champion.shortName} (${champPct}%)`;
-      document.getElementById('stat-tie-rate').textContent = `${Math.round((tieCount / totalN) * 100)}%`;
-
-      const archBox = document.getElementById('admin-archetype-bars');
-      archBox.innerHTML = '';
-      sortedArchetypes.forEach(item => {
-        const pct = (item.count / totalN) * 100;
-        archBox.innerHTML += `
-                    <div>
-                        <div class="flex justify-between font-medium text-editorial-ink mb-1">
-                            <span>${item.name}（${item.key}）</span>
-                            <span>${item.count} 人 (${pct.toFixed(1)}%)</span>
-                        </div>
-                        <div class="w-full h-2 bg-editorial-tint rounded-full overflow-hidden">
-                            <div class="h-full rounded-full" style="width: ${pct}%; background-color: ${item.color};"></div>
-                        </div>
-                    </div>
-                `;
-      });
-
-      const avgBox = document.getElementById('admin-avg-bars');
-      avgBox.innerHTML = '';
-      const avgList = DIM_KEYS
-        .map(k => ({
-          ...DIMENSIONS[k],
-          avg: sumScores[k] / totalN
-        }))
-        .sort((a, b) => b.avg - a.avg);
-
-      avgList.forEach(item => {
-        const barPct = Math.min(100, (item.avg / 10) * 100);
-        avgBox.innerHTML += `
-                    <div>
-                        <div class="flex justify-between font-medium text-editorial-ink mb-1">
-                            <span>${item.name}</span>
-                            <span>${item.avg.toFixed(2)} / 10</span>
-                        </div>
-                        <div class="w-full h-2 bg-editorial-tint rounded-full overflow-hidden">
-                            <div class="h-full bg-editorial-ink rounded-full" style="width: ${barPct}%"></div>
-                        </div>
-                    </div>
-                `;
-      });
-
-      const tbody = document.getElementById('admin-recent-logs');
-      tbody.innerHTML = '';
-      records.slice(0, 50).forEach(r => {
-        const s = r.scores || {};
-        const scoreStr = DIM_KEYS.map(k => `${k}:${s[k] ?? 0}`).join(' · ');
-        tbody.innerHTML += `
-                    <tr class="hover:bg-editorial-bg/70">
-                        <td class="py-2.5 px-2 text-editorial-muted whitespace-nowrap">${r.createdAt || '-'}</td>
-                        <td class="py-2.5 px-2 font-bold text-editorial-ink whitespace-nowrap">${r.comboTitle || '-'}</td>
-                        <td class="py-2.5 px-2 text-editorial-terracotta whitespace-nowrap">${r.primaryDim || '-'} / ${r.secondaryDim || '-'}</td>
-                        <td class="py-2.5 px-2 font-mono text-[11px] text-editorial-muted whitespace-nowrap">${scoreStr}</td>
-                        <td class="py-2.5 px-2 whitespace-nowrap">
-                            ${r.synced
-            ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-medium">已同步</span>'
-            : '<span class="px-2 py-0.5 rounded-full bg-editorial-tint text-editorial-muted text-[10px] font-medium">僅本機</span>'}
-                        </td>
-                    </tr>
-                `;
-      });
-    }
   </script>
 
   <!-- PROJECT : 1222 腳本 -->
@@ -3784,8 +3452,8 @@
       },
       {
         type: "guessNumber",
-        question: "Q6. 猜猜看，籌備這次的 PROJECT : 1222 網頁與機關，我總共花了多少小時寫程式與測試？",
-        targetNumber: 30,
+        question: "Q6. 猜猜看，籌備這次 1222 生日企劃（網頁＋球衣設計＋卡片），我總共花了多少小時？",
+        targetNumber: 15,
         min: 1,
         max: 100
       },
@@ -4973,13 +4641,13 @@
 
       // 假狀態訊息列表
       const statusMessages = [
-        '初始化比對引擎...',
-        '載入偶像資料庫（184,392 筆）...',
-        '分析「顏值美學」維度...',
-        '交叉比對「舞台表現力」數據...',
-        '篩選「絕美舞台派」候選名單...',
-        '計算視覺吸引力指數...',
-        '最終比對中，請稍候...'
+        '初始化機密解密引擎...',
+        '驗證「1222 壽星專屬」權限...',
+        '讀取隱藏關卡模組...',
+        '檢查時間軸記憶檔案（2022–2026）...',
+        '解封 24 歲生日專屬企劃...',
+        '準備就緒，即將載入...',
+        '最終解密中，請稍候...'
       ];
 
       let currentPct = 0;
@@ -5004,7 +4672,7 @@
           // 卡在 99%
           clearInterval(interval);
           progressText.textContent = '99%';
-          statusMsg.textContent = '> 正在計算「絕美舞台派」匹配偶像... 99% [ABORTED]';
+          statusMsg.textContent = '> 正在解鎖「1222 壽星專屬」生日驚喜... 99% [ABORTED]';
 
           // 0.8s 後觸發震動 + 紅框劫持
           setTimeout(() => {
@@ -5039,7 +4707,7 @@
       const enterBtnWrap = document.getElementById('scheme-enter-btn-wrap');
 
       const lines = [
-        '> 正在計算「絕美舞台派」匹配偶像... 99% [ABORTED]',
+        '> 正在解鎖「1222 壽星專屬」生日驚喜... 99% [ABORTED]',
         '> OVERRIDE DETECTED',
         '> // 終止一般測驗模組，重新鎖定真實目標...',
         '> 目標確認：讓某人從 2022 看到 2026 都移不開視線的「Sasa（苑萱）」🔍',
